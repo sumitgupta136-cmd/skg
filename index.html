@@ -27,19 +27,51 @@
         <button id="lang-en" class="lang-btn active" data-lang="en">EN</button>
         <button id="lang-hi" class="lang-btn" data-lang="hi">हिंदी</button>
       </div>
-      <div class="stat-pill" title="Experience Points">
-        <span>⭐ XP:</span>
+      <div class="stat-pill level-pill" id="level-pill" title="Current Level & Rank">
+        <span>🎮 Lv <strong id="level-num">1</strong></span>
+        <span class="xp-bar-wrap"><span class="xp-bar-fill" id="xp-bar-fill"></span></span>
+      </div>
+      <div class="stat-pill xp-pill" title="Experience Points">
+        <span>⭐</span>
         <strong id="xp-count">0</strong>
       </div>
-      <div class="stat-pill" title="Badges Earned">
-        <span>🏅 Badges:</span>
-        <strong id="badge-count">0 / 12</strong>
+      <div class="stat-pill streak-pill" id="streak-pill" title="Correct Answer Streak">
+        <span>🔥</span>
+        <strong id="streak-count">0</strong>
       </div>
+      <button id="trophy-btn" class="stat-pill trophy-btn" title="Open Trophy Room">
+        <span>🏅</span>
+        <strong id="badge-count">0 / 12</strong>
+      </button>
       <button id="voice-toggle" class="icon-btn" title="Voice Narrator (ON/OFF)">🗣️</button>
       <button id="sound-toggle" class="icon-btn" title="Game Chime Sounds (ON/OFF)">🔔</button>
       <button id="reset-btn" class="icon-btn" title="Reset Progress">🔄</button>
     </div>
   </header>
+
+  <!-- Floating Game Effects Layer -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Trophy Room Modal -->
+  <div id="trophy-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="trophy-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="trophy-title">🏆 Trophy Room</h2>
+          <p class="subtitle-dark" id="rank-display">Rank: Sprout Explorer 🌱</p>
+        </div>
+        <button id="trophy-close" class="icon-btn dark" title="Close">✖</button>
+      </div>
+      <div class="modal-xp-summary">
+        <div>Level <strong id="modal-level">1</strong></div>
+        <div>XP: <strong id="modal-xp">0</strong></div>
+        <div>Best Streak: <strong id="modal-best-streak">0</strong> 🔥</div>
+      </div>
+      <div class="badge-grid" id="badge-grid"></div>
+    </div>
+  </div>
 
   <!-- Shared Guide Banner (Paheli & Boojho) -->
   <section class="guide-banner" id="guide-banner">
